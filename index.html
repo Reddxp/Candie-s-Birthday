@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, My Pookie 💗</title>
+
+<style>
+:root{--pink:#ff6f9f;--rose:#171217;--plum:#f7edf2;--cream:#0b0a0c;--gold:#ff6f9f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--plum);background:radial-gradient(circle at 15% 10%,#28121d 0 3%,transparent 25%),linear-gradient(135deg,#080709,#171016 55%,#09080b);overflow-x:hidden}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:50px 20px;position:relative;overflow:hidden}
+.hero-inner{max-width:760px;z-index:2}
+.eyebrow{font:700 .78rem/1.4 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c45b82}
+.hero h1{font-size:clamp(3rem,9vw,6.8rem);line-height:.95;margin:18px 0;color:#d94f85;text-shadow:3px 4px 0 #3a1425}
+.hero p{font-size:clamp(1.1rem,3vw,1.4rem);line-height:1.7;max-width:590px;margin:22px auto}
+.pill{display:inline-block;border:0;border-radius:999px;padding:15px 25px;background:#d94f85;color:white;font:700 1rem Arial,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px #d94f8538;transition:.2s}
+.pill:hover{transform:translateY(-3px);box-shadow:0 12px 25px #d94f8548}
+.float{position:absolute;font-size:clamp(2rem,5vw,4rem);animation:drift 6s ease-in-out infinite;opacity:.8}
+.f1{left:8%;top:18%}
+.f2{right:9%;top:24%;animation-delay:-2s}
+.f3{left:15%;bottom:13%;animation-delay:-4s}
+.f4{right:13%;bottom:12%;animation-delay:-1s}
+@keyframes drift{50%{transform:translateY(-24px) rotate(8deg)}}
+section{padding:75px 20px}
+.wrap{max-width:900px;margin:auto}
+.section-title{text-align:center;font-size:clamp(2rem,5vw,3.2rem);color:#d94f85;margin:0 0 12px}
+.sub{text-align:center;font:1rem/1.6 Arial,sans-serif;color:#c5aab8;margin:0 auto 35px;max-width:600px}
+.letter{background:#171217;border:1px solid #6b2945;border-radius:25px;padding:clamp(24px,5vw,48px);box-shadow:0 18px 50px #00000066;max-width:760px;margin:auto;line-height:1.9;font-size:1.13rem}
+.letter h3{font-size:1.8rem;color:#d94f85;margin-top:0}
+.hidden{display:none}
+.reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.reason{background:#171217;border:1px solid #55243a;border-radius:20px;padding:23px;text-align:center;box-shadow:0 10px 25px #00000055}
+.reason b{display:block;font-size:1.1rem;margin:8px 0}
+.reason span{font-size:2rem}
+.surprise{text-align:center;background:linear-gradient(135deg,#24101a,#100d12);border:1px solid #6b2945;border-radius:28px;padding:45px 20px}
+.surprise p{font-size:1.25rem;line-height:1.7;max-width:650px;margin:20px auto}
+.footer{text-align:center;padding:30px 15px 55px;color:#b99aaa;font:.9rem Arial,sans-serif}
+.confetti{position:fixed;top:-15px;width:9px;height:13px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+
+.lyric-stage{max-width:650px;min-height:116px;margin:18px auto 24px;padding:17px 20px;border:1px solid #ff6f9f88;border-radius:18px;background:rgba(7,5,9,.62);backdrop-filter:blur(5px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.lyric-stage p{font:600 clamp(1rem,2.7vw,1.35rem)/1.55 Georgia,serif;margin:0 auto;color:#fff4f8;text-shadow:0 2px 12px #000;opacity:1;transition:opacity .65s ease}
+.lyric-stage p.fade{opacity:0}
+#storyProgress{font-size:.8rem;color:#ff6f9f;letter-spacing:.3em}
+@media(max-width:600px){
+ .lyric-stage{min-height:135px;padding:14px 13px;margin:15px auto 20px}
+ .lyric-stage p{font-size:1rem;line-height:1.5}
+}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,7,.62),rgba(8,5,9,.78));z-index:1}
+.hero-inner{position:relative;z-index:2;padding:18px}
+.hero .float{z-index:2}
+@media(max-width:600px){
+ .hero{min-height:100svh;padding:28px 14px}
+ .hero-inner{width:100%;padding:12px}
+ .hero h1{font-size:clamp(2.45rem,13vw,4.2rem);line-height:.98;overflow-wrap:anywhere}
+ .hero p{font-size:1rem;line-height:1.55}
+ section{padding:52px 14px}
+ .float{font-size:2rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+html{background:#09080b}
+body{position:relative;background:linear-gradient(rgba(8,5,9,.78),rgba(8,5,9,.84)),url("photos.jpeg") center center / cover fixed no-repeat;isolation:isolate}
+section{background:rgba(7,5,9,.12)}
+.letter,.reason,.surprise{background:rgba(18,13,19,.82);backdrop-filter:blur(7px)}
+</style>
+</head>
+
+<body>
+
+<header class="hero" id="top">
+ <div aria-hidden="true" class="hero-shade"></div>
+ <div class="float f1">🎈</div>
+ <div class="float f2">💗</div>
+ <div class="float f3">✨</div>
+ <div class="float f4">🎀</div>
+
+ <div class="hero-inner">
+  <div class="eyebrow">A whole day dedicated to you</div>
+
+  <h1>
+   HAPPY<br/>
+   BIRTHDAY,<br/>
+   MY POOKIE!
+  </h1>
+
+  <div aria-live="polite" class="lyric-stage">
+   <p id="storyLine">A little birthday story, made just for you… ❤️</p>
+   <span id="storyProgress">💗</span>
+  </div>
+
+  <a class="pill" href="#letter" id="openLetter">
+   Read your full birthday letter &darr;
+  </a>
+ </div>
+</header>
+
+<section id="letter">
+ <div class="wrap">
+  <h2 class="section-title">A little love note 💌</h2>
+  <p class="sub">Every word is from the heart. 🥹</p>
+
+  <div class="letter">
+   <h3>My Pookie ❤️🥺,</h3>
+
+   <p>
+    I had so many things planned for your birthday, so many little surprises and beautiful moments I wished I could make happen for you. But it looks like I won't be able to do them for now, and honestly, it hurts knowing that your special day is right at the door and I can't do anything special for you apart from sending you these words. I wish things were different because if I had the chance, I'd make sure you felt just how special you are to me in every possible way.
+   </p>
+
+   <p>
+    But even though I may not be able to give you everything I had planned, please never mistake that for a lack of love, care, or appreciation. If there's one thing I wish I could give you, it's the ability to see yourself through my eyes, even just for a moment. Maybe then you'd understand how precious you are to me and how much your presence means in my life.
+   </p>
+
+   <p>
+    You're more than just my best friend. You're one of those rare people whose existence makes life a little brighter. You're someone I genuinely care about, someone whose happiness matters to me, and someone I never want to see lose that beautiful smile. I might not always find the perfect words to express it, but I hope you never doubt how much I value you.
+   </p>
+
+   <p>
+    As you turn another year older, I pray that life becomes kinder to you, that your dreams find their way into reality, that your heart experiences the happiness it deserves, and that God grants you everything you've been silently praying for. May you never run out of reasons to smile, may difficult days never make you forget how amazing you are, and may you always find love in places where you least expect it.
+   </p>
+
+   <p>
+    I wish I could be there to make you laugh, spoil you, celebrate you, and remind you in person how much you mean to me. But until I can do all those things, let these words carry the love and appreciation I wish I could wrap into a thousand gifts.
+   </p>
+
+   <p>
+    And Pookie, please remember this: You're not just important because it's your birthday. You're important to me every single day. Your existence matters, your happiness matters, and YOU matter. I hope life gives you a million beautiful reasons to be happy because someone as wonderful as you deserves a lifetime of beautiful things.
+   </p>
+
+   <p><strong>HAPPIEST BIRTHDAY, MY POOKIE! 🎂❤️🥹</strong></p>
+
+   <p>
+    May this new chapter be filled with blessings, genuine happiness, endless opportunities, unforgettable memories, and everything beautiful your heart desires.
+   </p>
+
+   <p>
+    <strong>I LOVE YOU, AND I'M FOREVER GRATEFUL THAT LIFE GAVE ME A FRIEND LIKE YOU. ❤️🫂</strong>
+   </p>
+
+   <p>
+    <strong>Happy birthday, my special human. Never forget how much you mean to me. 💕</strong>
+   </p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap">
+  <h2 class="section-title">Reasons you're a whole blessing ✨</h2>
+  <p class="sub">
+   A tiny list, because listing every reason would take until your next birthday.
+  </p>
+
+  <div class="reasons">
+   <div class="reason">
+    <span>😂</span>
+    <b>Your laugh</b>
+    You make ordinary moments feel like core memories.
+   </div>
+
+   <div class="reason">
+    <span>🫶</span>
+    <b>Your heart</b>
+    You care in ways that make people feel seen.
+   </div>
+
+   <div class="reason">
+    <span>🌟</span>
+    <b>Your energy</b>
+    One of one. No replacements available.
+   </div>
+
+   <div class="reason">
+    <span>🤭</span>
+    <b>Your madness</b>
+    A little chaos, a lot of iconic moments.
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap surprise">
+  <h2 class="section-title">One last surprise… 🎁</h2>
+
+  <p id="surpriseText">
+   Pookie, tap the button. I made you something tiny but full of love.
+  </p>
+
+  <button class="pill" id="surpriseBtn">
+   Tap for your birthday wish 💝
+  </button>
+ </div>
+</section>
+
+<div class="footer">
+ Made with a ridiculous amount of love, just for you. 💗
+ <br/>
+ <a href="#top" style="color:#c45b82">Back to the top &uarr;</a>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="birthdayMusic" autoplay loop preload="auto">
+ <source src="countonme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const wishes = [
+ "May this year be gentle with your heart and generous with your dreams. 💗",
+ "May you laugh so hard your cheeks hurt, and may happiness keep finding you. 🌷",
+ "Never forget: you're someone's favourite person, and I'm lucky you're my best friend. 🫶",
+ "More life, more wins, more memories, more cake. You deserve all of it! 🎂"
+];
+
+document.getElementById('surpriseBtn').addEventListener('click',()=>{
+ document.getElementById('surpriseText').textContent =
+ wishes[Math.floor(Math.random()*wishes.length)];
+ confetti(90);
+});
+
+function confetti(n=55){
+ const colors=['#ff6f9f','#ff6f9f','#ff6f9f','#f7edf2','#777078'];
+
+ for(let i=0;i<n;i++){
+  const el=document.createElement('i');
+  el.className='confetti';
+  el.style.left=Math.random()*100+'vw';
+  el.style.background=colors[Math.floor(Math.random()*colors.length)];
+  el.style.animationDuration=(3+Math.random()*4)+'s';
+  el.style.animationDelay=(Math.random()*.8)+'s';
+  el.style.transform=`rotate(${Math.random()*360}deg)`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8500);
+ }
+}
+
+window.addEventListener('load',()=>confetti(65));
+
+
+// BIRTHDAY STORY
+const storyLines = [
+ "My Pookie ❤️🥺, I had so many things planned for your birthday…",
+ "So many little surprises and beautiful moments I wished I could make happen for you.",
+ "It hurts that I can't do everything I planned right now. I wish things were different.",
+ "But please never mistake that for a lack of love, care, or appreciation. ❤️",
+ "I wish you could see yourself through my eyes, even just for a moment…",
+ "You're more than my best friend. Your existence makes life a little brighter.",
+ "Your happiness matters to me, and I never want to see you lose that beautiful smile.",
+ "I pray life becomes kinder to you, your dreams come true, and God grants your silent prayers. 🙏",
+ "May you never run out of reasons to smile, even on the difficult days.",
+ "I wish I could be there to laugh with you, spoil you, and celebrate you in person.",
+ "You're important to me every single day. Your existence matters. Your happiness matters. YOU matter.",
+ "HAPPIEST BIRTHDAY, MY POOKIE! 🎂❤️🥹",
+ "May this new chapter bring blessings, genuine happiness, endless opportunities and beautiful memories.",
+ "I LOVE YOU. I'm forever grateful life gave me a friend like you. ❤️🫂"
+];
+
+let storyIndex = 0;
+let storyTimer = null;
+const storyEl = document.getElementById('storyLine');
+
+function advanceStory(){
+ if(!storyEl)return;
+
+ storyEl.classList.add('fade');
+
+ setTimeout(()=>{
+  storyIndex=(storyIndex+1)%storyLines.length;
+  storyEl.textContent=storyLines[storyIndex];
+  storyEl.classList.remove('fade');
+ },650);
+}
+
+function startBirthdayStory(){
+ if(storyTimer)return;
+ storyTimer=setInterval(advanceStory,7000);
+}
+
+window.addEventListener('load',()=>{startBirthdayStory();});
+
+
+// BACKGROUND MUSIC
+// Put birthday-song.mp3 in the same folder as this HTML file.
+
+const birthdayMusic = document.getElementById('birthdayMusic');
+birthdayMusic.volume = 0.4;
+
+async function startBirthdayMusic(){
+ try {
+  await birthdayMusic.play();
+ } catch (error) {
+  // The browser may block autoplay until the visitor interacts.
+ }
+}
+
+// Try to play automatically as soon as the page opens.
+window.addEventListener('load',startBirthdayMusic);
+
+// If autoplay is blocked, play on the first click, tap or key press.
+document.addEventListener('pointerdown',startBirthdayMusic,{once:true});
+document.addEventListener('keydown',startBirthdayMusic,{once:true});
+
+</script>
+
+</body>
+</html>

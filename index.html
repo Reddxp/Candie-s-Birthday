@@ -281,22 +281,107 @@ function startBirthdayStory(){
 window.addEventListener('load',()=>{startBirthdayStory();});
 
 
-// BACKGROUND MUSIC
-// Put birthday-song.mp3 in the same folder as this HTML file.
 
-const birthdayMusic = document.getElementById('birthdayMusic');
-birthdayMusic.volume = 0.4;
+/* BACKGROUND MUSIC - MOBILE FRIENDLY */
 
-async function startBirthdayMusic(){
- try {
-  await birthdayMusic.play();
- } catch (error) {
-  // The browser may block autoplay until the visitor interacts.
- }
+let audioContext = null;
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const musicBtn = document.getElementById("musicBtn");
+
+const melody = [
+    261.63, 329.63, 392.00, 329.63,
+    293.66, 349.23, 440.00, 349.23,
+    261.63, 329.63, 392.00, 523.25,
+    440.00, 392.00, 329.63, 293.66
+];
+
+async function initializeAudio() {
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+        throw new Error("Audio is not supported by this browser.");
+    }
+
+    if (!audioContext) {
+        audioContext = new AudioContextClass();
+    }
+
+    if (audioContext.state !== "running") {
+        await audioContext.resume();
+    }
+
+    if (audioContext.state !== "running") {
+        throw new Error("Tap the music button again to allow audio.");
+    }
 }
 
-// Try to play automatically as soon as the page opens.
-window.addEventListener('load',startBirthdayMusic);
+function playNote(frequency) {
+    if (!audioContext || audioContext.state !== "running") return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    const now = audioContext.currentTime;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 1.2);
+}
+
+function startMelody() {
+    clearInterval(musicTimer);
+
+    playNote(melody[noteIndex]);
+    noteIndex = (noteIndex + 1) % melody.length;
+
+    musicTimer = setInterval(() => {
+        playNote(melody[noteIndex]);
+        noteIndex = (noteIndex + 1) % melody.length;
+    }, 450);
+
+    musicPlaying = true;
+    musicBtn.textContent = "Pause Music ⏸️";
+}
+
+async function startMusic() {
+    try {
+        await initializeAudio();
+        startMelody();
+    } catch (error) {
+        console.error(error);
+        musicBtn.textContent = "Tap to allow music 🎵";
+    }
+}
+
+function stopMusic() {
+    clearInterval(musicTimer);
+    musicTimer = null;
+    musicPlaying = false;
+
+    musicBtn.textContent = "Play Birthday Music 🎵";
+}
+
+musicBtn.addEventListener("click", async function() {
+    if (musicPlaying) {
+        stopMusic();
+    } else {
+        await startMusic();
+    }
+});
+
 
 // If autoplay is blocked, play on the first click, tap or key press.
 document.addEventListener('pointerdown',startBirthdayMusic,{once:true});

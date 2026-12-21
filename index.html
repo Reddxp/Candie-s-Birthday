@@ -202,7 +202,7 @@ section{background:rgba(7,5,9,.12)}
 </div>
 
 <!-- BACKGROUND MUSIC -->
-<audio id="birthdayMusic" autoplay loop preload="auto">
+<audio id="birthdayMusic" loop preload="auto">
  <source src="countonme.mp3" type="audio/mpeg">
 </audio>
 
@@ -281,111 +281,24 @@ function startBirthdayStory(){
 window.addEventListener('load',()=>{startBirthdayStory();});
 
 
+// PLAY THE ACTUAL SONG WHEN SHE OPENS THE BIRTHDAY LETTER
 
-/* BACKGROUND MUSIC - MOBILE FRIENDLY */
+const birthdayMusic = document.getElementById('birthdayMusic');
+const openLetter = document.getElementById('openLetter');
 
-let audioContext = null;
-let musicPlaying = false;
-let musicTimer = null;
-let noteIndex = 0;
+openLetter.addEventListener('click', function(){
 
-const musicBtn = document.getElementById("musicBtn");
+    birthdayMusic.play().then(function(){
 
-const melody = [
-    261.63, 329.63, 392.00, 329.63,
-    293.66, 349.23, 440.00, 349.23,
-    261.63, 329.63, 392.00, 523.25,
-    440.00, 392.00, 329.63, 293.66
-];
+        console.log("Birthday music started successfully.");
 
-async function initializeAudio() {
-    const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
+    }).catch(function(error){
 
-    if (!AudioContextClass) {
-        throw new Error("Audio is not supported by this browser.");
-    }
+        console.log("Music playback was blocked by the browser:", error);
 
-    if (!audioContext) {
-        audioContext = new AudioContextClass();
-    }
+    });
 
-    if (audioContext.state !== "running") {
-        await audioContext.resume();
-    }
-
-    if (audioContext.state !== "running") {
-        throw new Error("Tap the music button again to allow audio.");
-    }
-}
-
-function playNote(frequency) {
-    if (!audioContext || audioContext.state !== "running") return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-
-    const now = audioContext.currentTime;
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.07, now + 0.1);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start(now);
-    oscillator.stop(now + 1.2);
-}
-
-function startMelody() {
-    clearInterval(musicTimer);
-
-    playNote(melody[noteIndex]);
-    noteIndex = (noteIndex + 1) % melody.length;
-
-    musicTimer = setInterval(() => {
-        playNote(melody[noteIndex]);
-        noteIndex = (noteIndex + 1) % melody.length;
-    }, 450);
-
-    musicPlaying = true;
-    musicBtn.textContent = "Pause Music ⏸️";
-}
-
-async function startMusic() {
-    try {
-        await initializeAudio();
-        startMelody();
-    } catch (error) {
-        console.error(error);
-        musicBtn.textContent = "Tap to allow music 🎵";
-    }
-}
-
-function stopMusic() {
-    clearInterval(musicTimer);
-    musicTimer = null;
-    musicPlaying = false;
-
-    musicBtn.textContent = "Play Birthday Music 🎵";
-}
-
-musicBtn.addEventListener("click", async function() {
-    if (musicPlaying) {
-        stopMusic();
-    } else {
-        await startMusic();
-    }
 });
-
-
-// If autoplay is blocked, play on the first click, tap or key press.
-document.addEventListener('pointerdown',startBirthdayMusic,{once:true});
-document.addEventListener('keydown',startBirthdayMusic,{once:true});
 
 </script>
 
